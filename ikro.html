@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobil Bergerak</title>
+    <style>
+        /* Gaya dasar untuk body */
+        body {
+            background-color: #f0f8ff; /* Warna langit cerah */
+            margin: 0;
+            overflow: hidden; /* Mencegah scrollbar muncul */
+            height: 100vh;
+            display: flex;
+            align-items: flex-end; /* Menempatkan konten di bagian bawah */
+            justify-content: center;
+        }
+
+        /* Container untuk jalan */
+        .road-container {
+            width: 100%;
+            height: 200px; /* Ketinggian jalan */
+            background-color: #333; /* Warna jalan gelap */
+            position: relative;
+            box-shadow: inset 0 5px 10px rgba(0,0,0,0.5); /* Efek bayangan jalan */
+        }
+
+        /* Garis putus-putus di jalan */
+        .dashed-line {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            height: 5px;
+            background-image: linear-gradient(to right, #fff 50%, transparent 50%);
+            background-size: 100px 5px;
+            animation: road-animation 1s linear infinite; /* Animasi garis putus-putus */
+        }
+
+        /* Animasi garis jalan yang bergerak */
+        @keyframes road-animation {
+            from {
+                background-position: 0 0;
+            }
+            to {
+                background-position: 100px 0;
+            }
+        }
+
+        /* Container untuk mobil */
+        .car-container {
+            position: absolute;
+            bottom: 60px; /* Posisi mobil di atas jalan */
+            width: 250px;
+            height: 100px;
+            animation: car-movement 5s linear infinite; /* Animasi mobil bergerak */
+            transform: translateX(-100vw); /* Mulai dari luar layar sebelah kiri */
+        }
+
+        /* Animasi pergerakan mobil */
+        @keyframes car-movement {
+            0% {
+                transform: translateX(-100vw);
+            }
+            100% {
+                transform: translateX(100vw);
+            }
+        }
+
+        /* Bagian utama bodi mobil */
+        .car-body {
+            background-color: #ff6347; /* Warna merah cerah */
+            width: 250px;
+            height: 60px;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+        }
+
+        /* Bagian atap mobil */
+        .car-roof {
+            background-color: #ff4500; /* Warna merah yang lebih gelap */
+            width: 150px;
+            height: 40px;
+            position: absolute;
+            top: -20px;
+            left: 50px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        /* Jendela mobil */
+        .car-window {
+            background-color: #87ceeb; /* Warna biru muda */
+            width: 60px;
+            height: 25px;
+            position: absolute;
+            top: 5px;
+            left: 60px;
+            border-radius: 5px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .car-window::after {
+            content: '';
+            background-color: #87ceeb;
+            width: 60px;
+            height: 25px;
+            position: absolute;
+            left: 70px;
+            border-radius: 5px;
+        }
+
+        /* Roda mobil */
+        .car-wheel {
+            background-color: #222; /* Warna roda gelap */
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            position: absolute;
+            top: 40px;
+            border: 5px solid #000;
+            animation: wheel-rotation 1s linear infinite; /* Animasi roda berputar */
+        }
+
+        .car-wheel.front {
+            left: 30px;
+        }
+
+        .car-wheel.back {
+            right: 30px;
+        }
+
+        /* Animasi putaran roda */
+        @keyframes wheel-rotation {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="road-container">
+        <div class="dashed-line"></div>
+    </div>
+    <div class="car-container">
+        <div class="car-body">
+            <div class="car-roof">
+                <div class="car-window"></div>
+            </div>
+        </div>
+        <div class="car-wheel front"></div>
+        <div class="car-wheel back"></div>
+    </div>
+</body>
+</html>
